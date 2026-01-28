@@ -1,0 +1,50 @@
+# Car Damage Assessment Policy Configuration
+# Version: 1.0
+# Last Updated: 2026-01-27
+
+# Auto-Approve Criteria
+# Claims meeting ALL these criteria can be automatically approved
+auto_approve:
+  max_total_cost: 800          # Maximum total repair cost in USD
+  max_damages: 2               # Maximum number of damage areas
+  allowed_severities:          # Only these severity levels allowed
+    - Light
+  excluded_types:              # These damage types cannot be auto-approved
+    - Broken Part
+  min_confidence: 0.6          # Minimum average detection confidence
+
+# Escalation Criteria
+# Claims meeting ANY of these criteria must be escalated to specialist
+escalate:
+  min_total_cost: 2000         # Minimum cost requiring escalation
+  min_severe_damages: 1        # Minimum number of severe damages
+  critical_types:              # Damage types requiring specialist
+    - Broken Part
+  max_area_percentage: 15      # Maximum total affected area %
+
+# Human Review (Default)
+# Claims not meeting auto-approve or escalate criteria go to human review
+human_review:
+  default: true
+  max_review_time_hours: 24    # Target review time
+  require_additional_photos: false
+
+# General Settings
+confidence_threshold: 0.6      # Global minimum confidence
+enable_llm_guidance: false     # Optional LLM assistance (non-critical)
+audit_all_decisions: true      # Log all decisions for compliance
+
+# Cost Thresholds by Damage Type
+cost_limits:
+  Scratch:
+    min: 100
+    max: 800
+  Dent:
+    min: 200
+    max: 1200
+  "Broken Part":
+    min: 300
+    max: 2000
+  "Paint Damage":
+    min: 150
+    max: 900
