@@ -1,0 +1,89 @@
+# Car Damage Assessment Policy
+# Version: 1.0
+# Last Updated: 2026-01-27
+
+auto_approve:
+  description: "Criteria for automatic claim approval"
+  max_cost: 500
+  min_confidence: 0.85
+  allowed_severities:
+    - Light
+  allowed_damage_types:
+    - Scratch
+    - Paint Damage
+  additional_requirements:
+    - "No structural damage"
+    - "Standard repair procedures applicable"
+    - "Parts readily available"
+
+human_review:
+  description: "Cases requiring human operator review"
+  triggers:
+    - confidence_below: 0.7
+    - severity_level: Moderate
+    - cost_range: [500, 1500]
+    - multiple_damage_types: true
+  review_sla: "24-48 hours"
+  required_checks:
+    - "Verify damage classification"
+    - "Confirm cost estimate"
+    - "Check repair feasibility"
+    - "Review customer history"
+
+escalate:
+  description: "High-risk cases requiring senior assessment"
+  triggers:
+    - severity_level: Severe
+    - cost_above: 1500
+    - damage_types:
+        - Broken Part
+    - structural_concern: true
+    - safety_risk: true
+  escalation_sla: "48 hours"
+  required_actions:
+    - "Senior assessor assignment"
+    - "Comprehensive documentation"
+    - "In-person inspection consideration"
+    - "Additional photo requests"
+
+thresholds:
+  confidence:
+    high: 0.85
+    medium: 0.70
+    low: 0.50
+  cost:
+    low: 500
+    medium: 1500
+    high: 3000
+  area_percentage:
+    minor: 5.0
+    moderate: 15.0
+    major: 30.0
+
+repair_standards:
+  warranty_periods:
+    standard: "12 months / 12,000 miles"
+    premium: "24 months / 24,000 miles"
+    economy: "6 months / 6,000 miles"
+  
+  approved_methods:
+    Scratch:
+      - "Buffing and polishing"
+      - "Touch-up paint"
+      - "Panel repaint"
+    Dent:
+      - "Paintless Dent Repair (PDR)"
+      - "Body filler and repaint"
+    "Broken Part":
+      - "OEM replacement"
+      - "Certified aftermarket replacement"
+    "Paint Damage":
+      - "Spot repair"
+      - "Panel repaint"
+      - "Clear coat restoration"
+
+compliance:
+  audit_retention: "7 years"
+  decision_logging: "mandatory"
+  override_tracking: "required"
+  policy_version_control: "enabled"
